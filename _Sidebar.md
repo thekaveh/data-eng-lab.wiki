@@ -1,60 +1,59 @@
-**[[Home]]**
-
-**Guides**
-- [[Getting-Started]]
-- [[Lakehouse]]
-- [[Datasets]]
-
-**Scenarios**
-- [[Scenario-batch_ingest-nyc_taxi-spark-iceberg]]
-- [[Scenario-bi_query-tpch-trino-iceberg]]
-- [[Scenario-cdc_streaming-online_retail-spark-iceberg]]
-- [[Scenario-data_quality-nyc_taxi-spark-iceberg]]
-- [[Scenario-feature_engineering-movielens-spark-iceberg]]
-- [[Scenario-federated_query-nyc_taxi-trino-iceberg]]
-- [[Scenario-incremental_upsert-online_retail-spark-iceberg]]
-- [[Scenario-join_optimization-tpch-spark-iceberg]]
-- [[Scenario-json_flatten-gh_archive-spark-iceberg]]
-- [[Scenario-medallion-nyc_taxi-spark-iceberg]]
-- [[Scenario-scd2-online_retail-spark-iceberg]]
-- [[Scenario-schema_evolution-gh_archive-spark-iceberg]]
-- [[Scenario-sessionization-gh_archive-spark-iceberg]]
-- [[Scenario-star_schema-tpch-spark-iceberg]]
-- [[Scenario-streaming_ingest-events-spark-iceberg]]
-- [[Scenario-streaming_ingest-gh_archive-spark-iceberg]]
-- [[Scenario-streaming_windows-events-spark-iceberg]]
-- [[Scenario-table_maintenance-nyc_taxi-spark-iceberg]]
-- [[Scenario-time_travel-nyc_taxi-spark-iceberg]]
-
-**Notebooks**
-- [[Notebook-batch_ingest-nyc_taxi-spark-iceberg]]
-- [[Notebook-bi_query-tpch-trino-iceberg]]
-- [[Notebook-cdc_streaming-online_retail-spark-iceberg]]
-- [[Notebook-data_quality-nyc_taxi-spark-iceberg]]
-- [[Notebook-feature_engineering-movielens-spark-iceberg]]
-- [[Notebook-federated_query-nyc_taxi-trino-iceberg]]
-- [[Notebook-incremental_upsert-online_retail-spark-iceberg]]
-- [[Notebook-join_optimization-tpch-spark-iceberg]]
-- [[Notebook-json_flatten-gh_archive-spark-iceberg]]
-- [[Notebook-medallion-nyc_taxi-spark-iceberg]]
-- [[Notebook-scd2-online_retail-spark-iceberg]]
-- [[Notebook-schema_evolution-gh_archive-spark-iceberg]]
-- [[Notebook-sessionization-gh_archive-spark-iceberg]]
-- [[Notebook-star_schema-tpch-spark-iceberg]]
-- [[Notebook-streaming_ingest-events-spark-iceberg]]
-- [[Notebook-streaming_ingest-gh_archive-spark-iceberg]]
-- [[Notebook-streaming_windows-events-spark-iceberg]]
-- [[Notebook-table_maintenance-nyc_taxi-spark-iceberg]]
-- [[Notebook-time_travel-nyc_taxi-spark-iceberg]]
-
-**Spark Apps**
-- [[App-nyc-taxi-etl]]
-- [[App-nyc-taxi-medallion]]
-
-**Atlas**
-- [[Atlas-Expectations]]
-- [[Go-Live-Runbook]]
-- [[Go-Live-Results]]
-- [[Atlas-Feedback-A7-A9]]
-- [[Atlas-Feedback-Go-Live]]
-- [[Atlas-Enablement]]
+- [1. Overview](Home.md)
+- [2. Getting Started](Getting-Started.md)
+- [3. Lakehouse Architecture](Lakehouse.md)
+- [4. Datasets](Datasets.md)
+- **5. Scenarios**
+  - [5.1. Catalog](Scenarios.md)
+  - [5.2. batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
+  - [5.3. medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md)
+  - [5.4. streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md)
+  - [5.5. streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md)
+  - [5.6. streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md)
+  - [5.7. cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md)
+  - [5.8. data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
+  - [5.9. schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md)
+  - [5.10. star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md)
+  - [5.11. feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md)
+  - [5.12. scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md)
+  - [5.13. time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md)
+  - [5.14. table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md)
+  - [5.15. incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md)
+  - [5.16. bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md)
+  - [5.17. federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md)
+  - [5.18. join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md)
+  - [5.19. json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md)
+  - [5.20. sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md)
+- **6. Notebooks**
+  - [6.1. Index](Notebooks.md)
+  - [6.2. batch_ingest-nyc_taxi-spark-iceberg](Notebook-Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
+  - [6.3. medallion-nyc_taxi-spark-iceberg](Notebook-Medallion-Nyc-Taxi-Spark-Iceberg.md)
+  - [6.4. streaming_ingest-events-spark-iceberg](Notebook-Streaming-Ingest-Events-Spark-Iceberg.md)
+  - [6.5. streaming_ingest-gh_archive-spark-iceberg](Notebook-Streaming-Ingest-Gh-Archive-Spark-Iceberg.md)
+  - [6.6. streaming_windows-events-spark-iceberg](Notebook-Streaming-Windows-Events-Spark-Iceberg.md)
+  - [6.7. cdc_streaming-online_retail-spark-iceberg](Notebook-Cdc-Streaming-Online-Retail-Spark-Iceberg.md)
+  - [6.8. data_quality-nyc_taxi-spark-iceberg](Notebook-Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
+  - [6.9. schema_evolution-gh_archive-spark-iceberg](Notebook-Schema-Evolution-Gh-Archive-Spark-Iceberg.md)
+  - [6.10. star_schema-tpch-spark-iceberg](Notebook-Star-Schema-Tpch-Spark-Iceberg.md)
+  - [6.11. feature_engineering-movielens-spark-iceberg](Notebook-Feature-Engineering-Movielens-Spark-Iceberg.md)
+  - [6.12. scd2-online_retail-spark-iceberg](Notebook-Scd2-Online-Retail-Spark-Iceberg.md)
+  - [6.13. time_travel-nyc_taxi-spark-iceberg](Notebook-Time-Travel-Nyc-Taxi-Spark-Iceberg.md)
+  - [6.14. table_maintenance-nyc_taxi-spark-iceberg](Notebook-Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md)
+  - [6.15. incremental_upsert-online_retail-spark-iceberg](Notebook-Incremental-Upsert-Online-Retail-Spark-Iceberg.md)
+  - [6.16. bi_query-tpch-trino-iceberg](Notebook-Bi-Query-Tpch-Trino-Iceberg.md)
+  - [6.17. federated_query-nyc_taxi-trino-iceberg](Notebook-Federated-Query-Nyc-Taxi-Trino-Iceberg.md)
+  - [6.18. join_optimization-tpch-spark-iceberg](Notebook-Join-Optimization-Tpch-Spark-Iceberg.md)
+  - [6.19. json_flatten-gh_archive-spark-iceberg](Notebook-Json-Flatten-Gh-Archive-Spark-Iceberg.md)
+  - [6.20. sessionization-gh_archive-spark-iceberg](Notebook-Sessionization-Gh-Archive-Spark-Iceberg.md)
+- **7. Spark Apps**
+  - [7.1. Overview](Spark-Apps.md)
+  - [7.2. nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md)
+  - [7.3. nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion.md)
+- **8. Atlas Operations**
+  - [8.1. Atlas Expectations](Atlas-Expectations.md)
+  - [8.2. Atlas Go-Live Runbook](Atlas-Go-Live-Runbook.md)
+  - [8.3. Atlas Go-Live Results](Atlas-Go-Live-Results.md)
+  - [8.4. Atlas Feedback (A7/A9)](Atlas-Feedback-A7A9.md)
+  - [8.5. Atlas Go-Live Findings](Atlas-Go-Live-Findings.md)
+  - [8.6. Atlas Enablement](Atlas-Enablement.md)
+  - [8.7. Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook.md)
+- [9. Changelog](Changelog.md)

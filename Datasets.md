@@ -1,5 +1,4 @@
-<!-- AUTO-GENERATED — do not edit; run scripts/build_docs.py -->
-# Datasets
+# 4. Datasets
 
 `data-eng-lab` lands a curated set of five standard open datasets into MinIO's `landing` bucket, driven by a declarative registry. Each dataset comes in multiple scale levels (`tiny`, `small`, `medium`) to support CI, local development, and heavier analytical workloads.
 
@@ -51,34 +50,34 @@ The downloader reads MinIO credentials and the published S3 port from `infra/.en
 ## 4.5 Related Scenarios by Dataset
 
 ### NYC Taxi (`nyc_taxi`)
-- [[Scenario-batch_ingest-nyc_taxi-spark-iceberg]]
-- [[Scenario-medallion-nyc_taxi-spark-iceberg]]
-- [[Scenario-data_quality-nyc_taxi-spark-iceberg]]
-- [[Scenario-time_travel-nyc_taxi-spark-iceberg]]
-- [[Scenario-table_maintenance-nyc_taxi-spark-iceberg]]
-- [[Scenario-federated_query-nyc_taxi-trino-iceberg]]
+- [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
+- [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md)
+- [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
+- [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md)
+- [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md)
+- [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md)
 
 ### TPC-H (`tpch`)
-- [[Scenario-star_schema-tpch-spark-iceberg]]
-- [[Scenario-join_optimization-tpch-spark-iceberg]]
-- [[Scenario-bi_query-tpch-trino-iceberg]]
+- [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md)
+- [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md)
+- [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md)
 
 ### MovieLens (`movielens`)
-- [[Scenario-feature_engineering-movielens-spark-iceberg]]
+- [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md)
 
 ### Online Retail (`online_retail`)
-- [[Scenario-incremental_upsert-online_retail-spark-iceberg]]
-- [[Scenario-scd2-online_retail-spark-iceberg]]
-- [[Scenario-cdc_streaming-online_retail-spark-iceberg]]
+- [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md)
+- [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md)
+- [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md)
 
 ### GitHub Archive (`gh_archive`)
-- [[Scenario-streaming_ingest-events-spark-iceberg]]
-- [[Scenario-streaming_ingest-gh_archive-spark-iceberg]]
-- [[Scenario-streaming_windows-events-spark-iceberg]]
-- [[Scenario-json_flatten-gh_archive-spark-iceberg]]
-- [[Scenario-sessionization-gh_archive-spark-iceberg]]
+- [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md)
+- [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md)
+- [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md)
+- [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md)
+- [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md)
 
 ## 4.6 See Also
 
-- [[Scenario-index]]
-- [[Lakehouse]]
+- [Scenario Catalog](Scenarios.md)
+- [Lakehouse Architecture](Lakehouse.md)

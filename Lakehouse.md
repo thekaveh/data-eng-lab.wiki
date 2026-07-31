@@ -1,5 +1,4 @@
-<!-- AUTO-GENERATED — do not edit; run scripts/build_docs.py -->
-# Data Lakehouse Architecture
+# 3. Lakehouse Architecture
 
 `data-eng-lab` runs an Apache Iceberg lakehouse on MinIO, cataloged by an Iceberg REST catalog with a Postgres backend. All data lives in S3-compatible object storage; compute (Spark, Trino) accesses data through the catalog.
 
@@ -7,7 +6,7 @@ The lakehouse follows the medallion pattern: bronze (raw landing) → silver (cl
 
 The platform is orchestrated by Airflow, orchestrated from notebooks (Jupyter/PySpark and Zeppelin/Scala Spark), queried via Trino BI, and extended with streaming through Redpanda (Kafka API).
 
-![Lakehouse Architecture](lakehouse.svg)
+![Lakehouse Architecture](img/lakehouse.png)
 
 ## 3.1 Storage Layer
 
@@ -103,39 +102,39 @@ This script loads a landing dataset (NYC Taxi) into `lakehouse.bronze.*` via Spa
 
 ## 3.7 See Also
 
-- [[Getting-Started]]
-- Atlas Expectations
-- [[Datasets]]
-- Atlas Go-Live Findings
+- [Getting Started](Getting-Started.md)
+- [Atlas Expectations](Atlas-Expectations.md)
+- [Datasets](Datasets.md)
+- [Atlas Go-Live Findings](Atlas-Go-Live-Findings.md)
 
 ## 3.8 Scenarios Using Lakehouse
 
 ### Bronze-layer scenarios
-- [[Scenario-batch_ingest-nyc_taxi-spark-iceberg]]
-- [[Scenario-streaming_ingest-events-spark-iceberg]]
-- [[Scenario-streaming_ingest-gh_archive-spark-iceberg]]
+- [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
+- [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md)
+- [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md)
 
 ### Silver-layer scenarios
-- [[Scenario-data_quality-nyc_taxi-spark-iceberg]]
-- [[Scenario-json_flatten-gh_archive-spark-iceberg]]
-- [[Scenario-incremental_upsert-online_retail-spark-iceberg]]
-- [[Scenario-scd2-online_retail-spark-iceberg]]
-- [[Scenario-streaming_windows-events-spark-iceberg]]
-- [[Scenario-cdc_streaming-online_retail-spark-iceberg]]
-- [[Scenario-schema_evolution-gh_archive-spark-iceberg]]
-- [[Scenario-time_travel-nyc_taxi-spark-iceberg]]
-- [[Scenario-table_maintenance-nyc_taxi-spark-iceberg]]
-- [[Scenario-sessionization-gh_archive-spark-iceberg]]
+- [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
+- [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md)
+- [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md)
+- [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md)
+- [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md)
+- [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md)
+- [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md)
+- [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md)
+- [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md)
+- [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md)
 
 ### Gold-layer scenarios
-- [[Scenario-medallion-nyc_taxi-spark-iceberg]]
-- [[Scenario-star_schema-tpch-spark-iceberg]]
-- [[Scenario-feature_engineering-movielens-spark-iceberg]]
-- [[Scenario-bi_query-tpch-trino-iceberg]]
-- [[Scenario-federated_query-nyc_taxi-trino-iceberg]]
-- [[Scenario-join_optimization-tpch-spark-iceberg]]
+- [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md)
+- [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md)
+- [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md)
+- [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md)
+- [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md)
+- [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md)
 
 ### Spark Apps
 
-- [[App-nyc-taxi-etl]]
-- [[App-nyc-taxi-medallion]]
+- [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md)
+- [nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion.md)

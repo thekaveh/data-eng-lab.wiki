@@ -1,5 +1,4 @@
-<!-- AUTO-GENERATED — do not edit; run scripts/build_docs.py -->
-# data-eng-lab
+# 1. Overview
 
 **An Iceberg-lakehouse data-engineering lab built on the [Atlas](https://github.com/thekaveh/atlas) platform.**
 
@@ -9,7 +8,7 @@ Curated Spark scenarios in Scala (Zeppelin) and PySpark (Jupyter), orchestrated 
 
 ## 1.1 Architecture
 
-![Full-stack Lakehouse Architecture](overview.svg)
+![Full-stack Lakehouse Architecture](img/overview.png)
 
 The lab implements a **medallion lakehouse** with four layers:
 
@@ -18,7 +17,7 @@ s3a://landing/   →   bronze   →   silver   →   gold
   (raw Parquet)       (clean)     (enriched)   (aggregated/modelled)
 ```
 
-Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg REST catalog** (`lakehouse`). Compute is provided by a Spark cluster; Trino handles ad-hoc SQL and federated queries. Redpanda (Kafka-compatible) drives all streaming scenarios. Airflow schedules production DAGs; Jenkins builds and publishes Maven Spark apps to MinIO artifacts.
+Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg REST catalog** (`lakehouse`). Compute is provided by a Spark cluster; Trino handles ad-hoc SQL and federated queries. Redpanda (Kafka-compatible) backs the event-ingest, windowing, and CDC streaming scenarios. `streaming_ingest-gh_archive-spark-iceberg` uses an incremental file source and requires no Kafka broker. Airflow schedules production DAGs; Jenkins builds and publishes Maven Spark apps to MinIO artifacts.
 
 ---
 
@@ -32,7 +31,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
     19 end-to-end Spark and Trino scenarios across bronze, silver, and gold layers.
 
-     [[Scenario-index]]
+     [:octicons-arrow-right-24: Browse scenarios](Scenarios.md)
 
 -   :material-rocket-launch:{ .lg .middle } **Spark apps**
 
@@ -40,7 +39,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
     2 CI-verified Maven Scala Spark apps built by Jenkins and run by Airflow.
 
-     [[App-index]]
+     [:octicons-arrow-right-24: Browse apps](Spark-Apps.md)
 
 -   :material-table-large:{ .lg .middle } **Datasets**
 
@@ -48,7 +47,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
     5 curated datasets (NYC Taxi, TPC-H, Online Retail, GH Archive, Events) with `make datasets`.
 
-    [[Datasets]]
+    [:octicons-arrow-right-24: Dataset guide](Datasets.md)
 
 -   :material-layers-triple:{ .lg .middle } **Lakehouse design**
 
@@ -56,7 +55,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
     Medallion layout, Iceberg namespaces, MinIO buckets, and the bronze smoke test.
 
-    [[Lakehouse]]
+    [:octicons-arrow-right-24: Lakehouse guide](Lakehouse.md)
 
 -   :material-check-decagram:{ .lg .middle } **Atlas platform**
 
@@ -64,7 +63,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
     A1–A9 Atlas enablement checklist, expectations, and go-live runbook.
 
-    :octicons-arrow-right-24: Atlas enablement
+    [:octicons-arrow-right-24: Atlas enablement](Atlas-Enablement.md)
 
 -   :material-play-box-multiple:{ .lg .middle } **Getting started**
 
@@ -72,7 +71,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
     Prerequisites, `make datasets`, starting the stack, and running notebooks.
 
-    [[Getting-Started]]
+    [:octicons-arrow-right-24: Quick start](Getting-Started.md)
 
 </div>
 
@@ -94,25 +93,25 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 
 | Scenario | Engine | Layer | Dataset |
 |---|---|---|---|
-| [[Scenario-batch_ingest-nyc_taxi-spark-iceberg]] | Spark | Bronze | NYC Taxi |
-| [[Scenario-medallion-nyc_taxi-spark-iceberg]] | Spark | Bronze→Silver→Gold | NYC Taxi |
-| [[Scenario-data_quality-nyc_taxi-spark-iceberg]] | Spark | Silver | NYC Taxi |
-| [[Scenario-schema_evolution-gh_archive-spark-iceberg]] | Spark | Silver | GH Archive |
-| [[Scenario-time_travel-nyc_taxi-spark-iceberg]] | Spark | Silver | NYC Taxi |
-| [[Scenario-table_maintenance-nyc_taxi-spark-iceberg]] | Spark | Silver | NYC Taxi |
-| [[Scenario-streaming_ingest-events-spark-iceberg]] | Spark (stream) | Bronze | Events |
-| [[Scenario-streaming_ingest-gh_archive-spark-iceberg]] | Spark (stream) | Bronze | GH Archive |
-| [[Scenario-streaming_windows-events-spark-iceberg]] | Spark (stream) | Silver | Events |
-| [[Scenario-cdc_streaming-online_retail-spark-iceberg]] | Spark (stream) | Silver | Online Retail |
-| [[Scenario-federated_query-nyc_taxi-trino-iceberg]] | Trino | Gold | NYC Taxi |
-| [[Scenario-bi_query-tpch-trino-iceberg]] | Trino | Gold | TPC-H |
-| [[Scenario-join_optimization-tpch-spark-iceberg]] | Spark | Gold | TPC-H |
-| [[Scenario-star_schema-tpch-spark-iceberg]] | Spark | Gold | TPC-H |
-| [[Scenario-feature_engineering-movielens-spark-iceberg]] | Spark | Gold | MovieLens |
-| [[Scenario-scd2-online_retail-spark-iceberg]] | Spark | Silver | Online Retail |
-| [[Scenario-json_flatten-gh_archive-spark-iceberg]] | Spark | Silver | GH Archive |
-| [[Scenario-sessionization-gh_archive-spark-iceberg]] | Spark | Silver | GH Archive |
-| [[Scenario-incremental_upsert-online_retail-spark-iceberg]] | Spark | Silver | Online Retail |
+| [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md) | Spark | Bronze | NYC Taxi |
+| [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md) | Spark | Bronze→Silver→Gold | NYC Taxi |
+| [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md) | Spark | Silver | NYC Taxi |
+| [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md) | Spark | Silver | GH Archive |
+| [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md) | Spark | Silver | NYC Taxi |
+| [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md) | Spark | Silver | NYC Taxi |
+| [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md) | Spark (stream) | Bronze | Events |
+| [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md) | Spark (stream) | Bronze | GH Archive |
+| [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md) | Spark (stream) | Silver | Events |
+| [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md) | Spark (stream) | Silver | Online Retail |
+| [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md) | Trino | Gold | NYC Taxi |
+| [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md) | Trino | Gold | TPC-H |
+| [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md) | Spark | Gold | TPC-H |
+| [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md) | Spark | Gold | TPC-H |
+| [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md) | Spark | Gold | MovieLens |
+| [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md) | Spark | Silver | Online Retail |
+| [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md) | Spark | Silver | GH Archive |
+| [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md) | Spark | Silver | GH Archive |
+| [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md) | Spark | Silver | Online Retail |
 
 ---
 
@@ -145,34 +144,7 @@ Every table is an **Apache Iceberg** table, accessed through the Atlas **Iceberg
 ---
 
 !!! tip "New here?"
-    Start with [[Getting-Started]] to get the stack running, then pick a scenario from the [[Scenario-index]] or dive into the [[Lakehouse]].
+    Start with [Getting started](Getting-Started.md) to get the stack running, then pick a scenario from the [catalog](Scenarios.md) or dive into the [lakehouse design](Lakehouse.md).
 
 !!! info "Atlas platform"
-    The Atlas platform underpins this lab. See Atlas enablement for the full A1–A9 checklist and Go-live runbook for production readiness steps.
-
-## Scenarios
-
-- [[Scenario-batch_ingest-nyc_taxi-spark-iceberg|batch_ingest-nyc_taxi-spark-iceberg]]
-- [[Scenario-bi_query-tpch-trino-iceberg|bi_query-tpch-trino-iceberg]]
-- [[Scenario-cdc_streaming-online_retail-spark-iceberg|cdc_streaming-online_retail-spark-iceberg]]
-- [[Scenario-data_quality-nyc_taxi-spark-iceberg|data_quality-nyc_taxi-spark-iceberg]]
-- [[Scenario-feature_engineering-movielens-spark-iceberg|feature_engineering-movielens-spark-iceberg]]
-- [[Scenario-federated_query-nyc_taxi-trino-iceberg|federated_query-nyc_taxi-trino-iceberg]]
-- [[Scenario-incremental_upsert-online_retail-spark-iceberg|incremental_upsert-online_retail-spark-iceberg]]
-- [[Scenario-join_optimization-tpch-spark-iceberg|join_optimization-tpch-spark-iceberg]]
-- [[Scenario-json_flatten-gh_archive-spark-iceberg|json_flatten-gh_archive-spark-iceberg]]
-- [[Scenario-medallion-nyc_taxi-spark-iceberg|medallion-nyc_taxi-spark-iceberg]]
-- [[Scenario-scd2-online_retail-spark-iceberg|scd2-online_retail-spark-iceberg]]
-- [[Scenario-schema_evolution-gh_archive-spark-iceberg|schema_evolution-gh_archive-spark-iceberg]]
-- [[Scenario-sessionization-gh_archive-spark-iceberg|sessionization-gh_archive-spark-iceberg]]
-- [[Scenario-star_schema-tpch-spark-iceberg|star_schema-tpch-spark-iceberg]]
-- [[Scenario-streaming_ingest-events-spark-iceberg|streaming_ingest-events-spark-iceberg]]
-- [[Scenario-streaming_ingest-gh_archive-spark-iceberg|streaming_ingest-gh_archive-spark-iceberg]]
-- [[Scenario-streaming_windows-events-spark-iceberg|streaming_windows-events-spark-iceberg]]
-- [[Scenario-table_maintenance-nyc_taxi-spark-iceberg|table_maintenance-nyc_taxi-spark-iceberg]]
-- [[Scenario-time_travel-nyc_taxi-spark-iceberg|time_travel-nyc_taxi-spark-iceberg]]
-
-## Spark Apps
-
-- [[App-nyc-taxi-etl|NYC Taxi ETL — Raw to Bronze]]
-- [[App-nyc-taxi-medallion|NYC Taxi Medallion Pipeline]]
+    The Atlas platform underpins this lab. See [Atlas enablement](Atlas-Enablement.md) for the full A1–A9 checklist and [Go-live runbook](Atlas-Go-Live-Runbook.md) for production readiness steps.

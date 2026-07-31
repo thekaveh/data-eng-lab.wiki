@@ -1,0 +1,81 @@
+# 7.3. nyc-taxi-medallion
+
+This Spark application replaces the Silver and Gold NYC Taxi Iceberg tables from an existing Bronze table. Jenkins builds and publishes the application artifact; Airflow submits it to the Atlas Spark standalone cluster and confirms the terminal driver status.
+
+## 1. Architecture
+
+![Architecture](img/nyc-taxi-medallion.png)
+
+Jenkins publishes the Maven output as `s3a://jars/nyc-taxi-medallion/0.1.0/app.jar`. The published object name is deliberately stable even though the local Maven artifact is `target/nyc-taxi-medallion-0.1.0.jar`.
+
+## 2. Project Structure
+
+- **Language:** Scala (2.13.14)
+- **Runtime target:** Spark 4.1.2 on Java 17
+- **Build and tests:** Maven with ScalaTest 3.2.19 and the Maven Shade plugin
+- **Transform source:** `src/main/scala/com/thekaveh/dataeng/medallion/transforms/MedallionTransforms.scala`
+- **Entrypoint source:** `src/main/scala/com/thekaveh/dataeng/medallion/NycTaxiMedallion.scala`
+- **Entrypoint class:** `com.thekaveh.dataeng.medallion.NycTaxiMedallion`
+- **Automation:** `Jenkinsfile` and `dag.py` at the application root
+
+The entrypoint accepts one optional positional bronze-table argument, defaulting to `lakehouse.bronze.nyc_taxi_trips`. The Silver and Gold destinations are fixed in the application.
+
+## 3. Transform Logic
+
+`MedallionTransforms.silver` removes duplicates on the natural trip-key pair `tpep_pickup_datetime` and `tpep_dropoff_datetime`.
+
+`MedallionTransforms.gold` groups the Silver DataFrame by its existing `trip_date` column and emits:
+
+- `trips` from `count(*)`; and
+- `avg_fare` from the average of `fare_amount`.
+
+The entrypoint creates `lakehouse.silver` and `lakehouse.gold` when necessary. It writes `lakehouse.silver.nyc_taxi_trips` and `lakehouse.gold.nyc_taxi_daily` with `createOrReplace()`.
+
+## 4. Build and Test
+
+```bash
+mvn -q -B -f spark-apps/nyc-taxi-medallion/pom.xml test
+mvn -q -B -f spark-apps/nyc-taxi-medallion/pom.xml package
+```
+
+The package step produces `spark-apps/nyc-taxi-medallion/target/nyc-taxi-medallion-0.1.0.jar`. The Jenkins publish stage creates an `atlas` MinIO alias from its injected endpoint and credentials, then copies that file to `s3a://jars/nyc-taxi-medallion/0.1.0/app.jar`.
+
+## 5. Run with Airflow
+
+The `nyc_taxi_medallion` DAG contains one TaskFlow task. It constructs `SparkSubmitHook` with these source-backed settings:
+
+- **application:** `s3a://jars/nyc-taxi-medallion/0.1.0/app.jar`
+- **class:** `com.thekaveh.dataeng.medallion.NycTaxiMedallion`
+- **argument:** `lakehouse.bronze.nyc_taxi_trips`
+- **submission:** Spark standalone cluster mode through `spark://spark-master:7077`
+- **Iceberg extension:** `org.apache.iceberg.spark.extensions.IcebergSparkSessionExtensions`
+- **completion:** `submit_and_confirm_via_rest()` captures the standalone driver ID from the submission log and requires a successful terminal result from `spark-master:6066`
+
+The DAG does not declare cross-DAG orchestration; the Bronze table must exist before it runs. Spark is a `provided` Maven dependency. The Atlas Spark image supplies the Spark, S3A, and Iceberg runtime; the application does not download runtime packages during submission.
+
+## 6. Prerequisites
+
+- The Atlas Spark, Airflow, MinIO, and Iceberg REST services are running.
+- Jenkins has the MinIO endpoint and Iceberg access credentials used by the publish stage.
+- `lakehouse.bronze.nyc_taxi_trips` exists and includes `trip_date`.
+- `s3a://jars/nyc-taxi-medallion/0.1.0/app.jar` has been published.
+- The consumer overlay mounts `spark-apps/` below `/opt/airflow/dags`, where the DAG can import Atlas's shared `atlas_spark_utils` helper from the DAG root.
+
+## 7. Data Flow
+
+```text
+lakehouse.bronze.nyc_taxi_trips
+  -> deduplicate pickup/dropoff pairs
+  -> lakehouse.silver.nyc_taxi_trips (create or replace)
+  -> group by trip_date
+  -> lakehouse.gold.nyc_taxi_daily [trip_date, trips, avg_fare] (create or replace)
+```
+
+## 8. See Also
+
+- [Spark apps overview](Spark-Apps.md)
+- [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md)
+- [Medallion scenario](Medallion-Nyc-Taxi-Spark-Iceberg.md)
+- [Batch-ingest scenario](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
+- [Lakehouse architecture](Lakehouse.md)
+- [Datasets](Datasets.md)

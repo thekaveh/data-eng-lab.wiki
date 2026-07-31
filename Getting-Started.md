@@ -1,5 +1,4 @@
-<!-- AUTO-GENERATED — do not edit; run scripts/build_docs.py -->
-# Getting Started
+# 2. Getting Started
 
 Get the full `data-eng-lab` stack running in five steps.
 
@@ -30,7 +29,7 @@ The `data-eng-lab` platform runs on the Atlas Docker Compose cluster, consisting
 
 The medallion data flow runs at the bottom: bronze (raw) → silver (clean) → gold (aggregated).
 
-![Architecture](overview.svg)
+![Architecture](img/overview.png)
 
 ---
 
@@ -59,7 +58,7 @@ make datasets SCALE=tiny          # faster; less data
 make datasets SCALE=medium        # more data; heavier queries
 ```
 
-See [[Datasets]] for the full dataset registry and scale options.
+See [Datasets](Datasets.md) for the full dataset registry and scale options.
 
 ---
 
@@ -129,8 +128,8 @@ make down COLD=1        # stop and wipe all volumes (full reset)
 
 ## 2.9 What next?
 
-- Browse the [[Scenario-index]] — 19 end-to-end scenarios across bronze, silver, and gold.
-- Check [[Lakehouse]] for the medallion design, Iceberg features, and integration matrix.
-- See Atlas Expectations for the delivered platform contract and known deviations.
-- Read Go-Live Results for the actual validation run with row counts and bug fixes.
-- Review Go-Live Findings for infrastructure issues surfaced during the live run.
+- Browse the [Scenario Catalog](Scenarios.md) — 19 end-to-end scenarios across bronze, silver, and gold.
+- Check [Lakehouse Architecture](Lakehouse.md) for the medallion design, Iceberg features, and integration matrix.
+- See [Atlas Expectations](Atlas-Expectations.md) for the delivered platform contract and known deviations.
+- Read [Go-Live Results](Atlas-Go-Live-Results.md) for the actual validation run with row counts and bug fixes.
+- Review [Go-Live Findings](Atlas-Go-Live-Findings.md) for infrastructure issues surfaced during the live run.
