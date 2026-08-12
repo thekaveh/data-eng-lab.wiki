@@ -23,6 +23,7 @@
   - [5.18. join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md)
   - [5.19. json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md)
   - [5.20. sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md)
+  - [5.21. Execution Modes](Scenario-Execution-Modes.md)
 - **6. Notebooks**
   - [6.1. Index](Notebooks.md)
   - [6.2. batch_ingest-nyc_taxi-spark-iceberg](Notebook-Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
