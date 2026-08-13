@@ -51,6 +51,7 @@
   - [7.3. nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion.md)
   - [7.4. tpch-star-schema](Spark-App-Tpch-Star-Schema.md)
   - [7.5. movielens-feature-pipeline](Spark-App-Movielens-Feature-Pipeline.md)
+  - [7.6. gh-archive-pipeline](Spark-App-Gh-Archive-Pipeline.md)
 - **8. Atlas Operations**
   - [8.1. Atlas Expectations](Atlas-Expectations.md)
   - [8.2. Atlas Go-Live Runbook](Atlas-Go-Live-Runbook.md)
