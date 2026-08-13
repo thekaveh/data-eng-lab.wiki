@@ -61,4 +61,5 @@
   - [8.5. Atlas Go-Live Findings](Atlas-Go-Live-Findings.md)
   - [8.6. Atlas Enablement](Atlas-Enablement.md)
   - [8.7. Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook.md)
+  - [8.8. Streaming Checkpoint Retention](Checkpoint-Retention.md)
 - [9. Changelog](Changelog.md)
