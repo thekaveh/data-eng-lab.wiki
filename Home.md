@@ -65,9 +65,9 @@ Every curated table is an Apache Iceberg table accessed through the Atlas Iceber
 | Destination | What it contains |
 |---|---|
 | [Scenario catalog](Scenarios.md) | All 19 end-to-end scenarios, dependencies, execution modes, and source datasets |
-| [Execution-mode matrix](Scenario-Execution-Modes.md) | Seven production DAGs covering eight scenarios, one approved child, seven notebook-only scenarios, and three unscheduled streams |
+| [Execution-mode matrix](Scenario-Execution-Modes.md) | Eight production DAGs covering nine scenarios, seven notebook-only scenarios, and three unscheduled streams |
 | [Notebook walkthroughs](Notebooks.md) | Side-by-side docs for 17 Scala/PySpark pairs and two Trino SQL/client pairs |
-| [Spark apps](Spark-Apps.md) | Five CI-built Maven applications published by Jenkins and submitted through Airflow |
+| [Spark apps](Spark-Apps.md) | Six CI-built Maven applications published by Jenkins and submitted through Airflow |
 | [Datasets](Datasets.md) | NYC Taxi, TPC-H, Online Retail, GH Archive, and MovieLens data plus synthetic events |
 | [Lakehouse design](Lakehouse.md) | Landing, bronze, silver, gold, namespaces, buckets, and catalog behavior |
 | [Atlas enablement](Atlas-Enablement.md) | Accepted consumer configuration and the A1–A9 infrastructure record |
@@ -105,7 +105,7 @@ Every curated table is an Apache Iceberg table accessed through the Atlas Iceber
 | Dual-language Scala/PySpark parity pairs | 17 |
 | Redpanda-backed Structured Streaming scenarios | 3 |
 | Incremental file-source Structured Streaming scenarios | 1 |
-| CI-built Maven Spark apps | 5 |
+| CI-built Maven Spark apps | 6 |
 | Curated downloaded datasets | 5 |
 | Iceberg medallion layers | 3 |
 
