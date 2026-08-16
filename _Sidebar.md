@@ -65,4 +65,5 @@
   - [8.9. Iceberg REST Observability](Iceberg-Rest-Observability.md)
 - **9. Repository Operations**
   - [9.1. Security Automation](Security-Automation.md)
+  - [9.2. Release Policy](Release-Policy.md)
 - [10. Changelog](Changelog.md)
