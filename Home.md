@@ -73,6 +73,7 @@ Every curated table is an Apache Iceberg table accessed through the Atlas Iceber
 | [Atlas enablement](Atlas-Enablement.md) | Accepted consumer configuration and the A1–A9 infrastructure record |
 | [Go-live runbook](Atlas-Go-Live-Runbook.md) | Reproducible platform, notebook, DAG, and Spark-application acceptance |
 | [Checkpoint retention](Checkpoint-Retention.md) | Manual-only exact-leaf planning/deletion, writer leases, immutable recovery evidence, and the disabled automatic-scheduling boundary from issue #86 |
+| [Security automation](Security-Automation.md) | Dependency updates, exact-manifest vulnerability audits, CodeQL scope, private reporting, and remediation workflow |
 
 ## 4. Scenario catalog
 

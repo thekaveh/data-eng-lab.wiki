@@ -63,4 +63,6 @@
   - [8.7. Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook.md)
   - [8.8. Streaming Checkpoint Retention](Checkpoint-Retention.md)
   - [8.9. Iceberg REST Observability](Iceberg-Rest-Observability.md)
-- [9. Changelog](Changelog.md)
+- **9. Repository Operations**
+  - [9.1. Security Automation](Security-Automation.md)
+- [10. Changelog](Changelog.md)
