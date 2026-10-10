@@ -75,7 +75,7 @@ typed flatten table to exist.
 
 ## 9. See Also
 
-- [Related: json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md) — Produces a separate flattened-events table from the same source dataset
-- [Related: schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md) — Another GitHub Archive processing scenario
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg) — Produces a separate flattened-events table from the same source dataset
+- [Related: schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg) — Another GitHub Archive processing scenario
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

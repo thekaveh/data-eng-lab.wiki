@@ -70,7 +70,7 @@ Atlas seeds only the `atlas_stream_events` demo topic; this scenario uses its ow
 ## 9. See Also
 
 - Upstream: None — streaming source from Redpanda (no prior scenario)
-- [Downstream: streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md) — Consumes events for windowed aggregation
-- [Downstream: cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md) — Related streaming scenario using CDC topic
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Downstream: streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg) — Consumes events for windowed aggregation
+- [Downstream: cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg) — Related streaming scenario using CDC topic
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

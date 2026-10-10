@@ -7,6 +7,7 @@ Get the full `data-eng-lab` stack running in order from a fresh clone.
 | Requirement | Notes |
 |---|---|
 | Docker + Docker Compose | Runs the Atlas platform services |
+| Make and Bash | Runs the repository launch scripts in a Unix-compatible shell |
 | Git with submodule support | Initializes the pinned Atlas submodule under `infra/` |
 | Python 3.11+ and [uv](https://docs.astral.sh/uv/) | Runs repository tooling and tests |
 | Java 17 | Builds the Maven Spark apps with `make build-apps` |
@@ -67,9 +68,9 @@ make datasets SCALE=tiny
 make datasets SCALE=medium
 ```
 
-The downloaded registry contains NYC Taxi, TPC-H, Online Retail, GitHub Archive, and MovieLens. Synthetic event scenarios use their producer instead of a downloaded dataset. See [Datasets](Datasets.md) for licenses, formats, and scenario mappings.
+The downloaded registry contains NYC Taxi, TPC-H, Online Retail, GitHub Archive, and MovieLens. Synthetic event scenarios use their producer instead of a downloaded dataset. See [Datasets](Datasets) for licenses, formats, and scenario mappings.
 
-The dataset command verifies the active pointer, immutable manifest, bytes, and physical schemas before reuse. Consumers request an expected scale with this precedence: an explicit CLI, Airflow, or notebook parameter; then `DATASET_SCALE`; then the default `small`. The internal resolver returns one verified immutable URI set for that run and fails rather than accepting an active generation at another scale. See [Datasets](Datasets.md) for refresh, verify-only, rollback, history, and recovery procedures.
+The dataset command verifies the active pointer, immutable manifest, bytes, and physical schemas before reuse. Consumers request an expected scale with this precedence: an explicit CLI, Airflow, or notebook parameter; then `DATASET_SCALE`; then the default `small`. The internal resolver returns one verified immutable URI set for that run and fails rather than accepting an active generation at another scale. See [Datasets](Datasets) for refresh, verify-only, rollback, history, and recovery procedures.
 
 ## 6. Verify the stack and repository
 
@@ -82,6 +83,12 @@ make test
 A passing preflight confirms Spark ↔ MinIO ↔ Iceberg, Jupyter ↔ PyIceberg, Airflow ↔ MinIO/Spark, and Zeppelin ↔ Spark connectivity. `make test` remains offline and does not require the running stack.
 
 ## 7. Run notebooks
+
+For a first result, use [NYC Taxi batch ingestion](Notebook-Batch-Ingest-Nyc-Taxi-Spark-Iceberg).
+Choose either notebook below, then execute its cells in order through the Verify section.
+The notebook creates or replaces `lakehouse.bronze.nyc_taxi_trips`; use a disposable lab table.
+The Verify section reports the number of rows in the table.
+
 
 ### Zeppelin (Scala Spark)
 
@@ -108,7 +115,7 @@ The first command preserves volumes. `COLD=1` performs a full local reset and re
 
 ## 9. What next?
 
-- Browse the [Scenario catalog](Scenarios.md).
-- Study the [Lakehouse architecture](Lakehouse.md).
-- Review the accepted [Atlas expectations](Atlas-Expectations.md).
-- Inspect the recorded [Go-live results](Atlas-Go-Live-Results.md) and [Go-live findings](Atlas-Go-Live-Findings.md).
+- Browse the [Scenario catalog](Scenarios).
+- Study the [Lakehouse architecture](Lakehouse).
+- Review the accepted [Atlas expectations](Atlas-Expectations).
+- Inspect the recorded [Go-live results](Atlas-Go-Live-Results) and [Go-live findings](Atlas-Go-Live-Findings).

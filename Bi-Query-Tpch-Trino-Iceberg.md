@@ -75,7 +75,7 @@ Atlas provides the Trino coordinator and the `%trino` Zeppelin interpreter. Prod
 
 ## 9. See Also
 
-- [Upstream: star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md) — Populates the gold tables this scenario queries
-- [Related: join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md) — Another TPC-H query optimization scenario
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Upstream: star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg) — Populates the gold tables this scenario queries
+- [Related: join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg) — Another TPC-H query optimization scenario
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

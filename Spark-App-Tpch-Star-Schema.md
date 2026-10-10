@@ -43,7 +43,7 @@ On 2026-08-12, two manual tiny-scale runs succeeded. The rerun preserved `1500` 
 
 ## 6. See Also
 
-- [Scenario](Star-Schema-Tpch-Spark-Iceberg.md)
-- [Notebook walkthrough](Notebook-Star-Schema-Tpch-Spark-Iceberg.md)
-- [Execution-mode matrix](Scenario-Execution-Modes.md)
-- [Datasets](Datasets.md)
+- [Scenario](Star-Schema-Tpch-Spark-Iceberg)
+- [Notebook walkthrough](Notebook-Star-Schema-Tpch-Spark-Iceberg)
+- [Execution-mode matrix](Scenario-Execution-Modes)
+- [Datasets](Datasets)

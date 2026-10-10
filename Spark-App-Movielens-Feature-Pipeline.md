@@ -37,7 +37,7 @@ On 2026-08-12, two serialized tiny-scale manual runs succeeded from the same imm
 
 ## 7. See also
 
-- [Scenario](Feature-Engineering-Movielens-Spark-Iceberg.md)
-- [Notebook walkthrough](Notebook-Feature-Engineering-Movielens-Spark-Iceberg.md)
-- [Execution-mode matrix](Scenario-Execution-Modes.md)
-- [Datasets](Datasets.md)
+- [Scenario](Feature-Engineering-Movielens-Spark-Iceberg)
+- [Notebook walkthrough](Notebook-Feature-Engineering-Movielens-Spark-Iceberg)
+- [Execution-mode matrix](Scenario-Execution-Modes)
+- [Datasets](Datasets)

@@ -78,9 +78,9 @@ verified immutable NYC Taxi generation provenance gate
 
 ## 8. See Also
 
-- [Spark apps overview](Spark-Apps.md)
-- [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md)
-- [Medallion scenario](Medallion-Nyc-Taxi-Spark-Iceberg.md)
-- [Batch-ingest scenario](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
-- [Lakehouse architecture](Lakehouse.md)
-- [Datasets](Datasets.md)
+- [Spark apps overview](Spark-Apps)
+- [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl)
+- [Medallion scenario](Medallion-Nyc-Taxi-Spark-Iceberg)
+- [Batch-ingest scenario](Batch-Ingest-Nyc-Taxi-Spark-Iceberg)
+- [Lakehouse architecture](Lakehouse)
+- [Datasets](Datasets)

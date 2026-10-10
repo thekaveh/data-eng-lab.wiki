@@ -61,7 +61,7 @@ Notebook execution and Scala/PySpark parity are live-gated on Atlas A1-A4. The `
 
 ## 9. See Also
 
-- [Related: bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md) — BI queries on TPCH
-- [Related: bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md) — Trino/SQL queries on TPCH gold marts
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg) — BI queries on TPCH
+- [Related: bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg) — Trino/SQL queries on TPCH gold marts
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

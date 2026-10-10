@@ -70,7 +70,7 @@ Atlas seeds only the `atlas_stream_events` demo topic; this scenario's topic (`e
 
 ## 9. See Also
 
-- [Upstream: streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md) — Produces the events topic this scenario consumes
-- [Related: cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md) — Another CDC/streaming scenario
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Upstream: streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg) — Produces the events topic this scenario consumes
+- [Related: cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg) — Another CDC/streaming scenario
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

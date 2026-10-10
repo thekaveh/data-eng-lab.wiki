@@ -68,7 +68,7 @@ Notebook execution and Scala/PySpark parity are live-gated on Atlas A1-A4. The `
 
 ## 9. See Also
 
-- [Related: batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md) — Produces the bronze source data
-- [Related: medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md) — Full medallion pipeline
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg) — Produces the bronze source data
+- [Related: medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg) — Full medallion pipeline
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

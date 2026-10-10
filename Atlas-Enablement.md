@@ -2,7 +2,7 @@
 
 **Status:** accepted `v0.2` on 2026-07-31 · **Consumer repo:** `data-eng-lab` (public) · **Target:** [`thekaveh/atlas`](https://github.com/thekaveh/atlas)
 
-> The authoritative hand-off is [`atlas-expectations.md`](Atlas-Expectations.md). It records the delivered A1–A9 capabilities; this page retains the original request ledger.
+> The authoritative hand-off is [`atlas-expectations.md`](Atlas-Expectations). It records the delivered A1–A9 capabilities; this page retains the original request ledger.
 
 > This document is a hand-off for the Atlas maintainer/worker. It enumerates the
 > infrastructure enhancements that `data-eng-lab` needs from Atlas. `data-eng-lab`
@@ -175,7 +175,7 @@ Critical path: **A1 → A2** (lakehouse core), then A3/A4 (notebook UX) and A6/A
 - Python client: reaches `localhost:$TRINO_PORT` from host.
 - Member of `data-eng` track; `--trino-source` flag (default `disabled`).
 - Consumers: `scenarios/federated_query-nyc_taxi-trino-iceberg/`, `bi_query-tpch-trino-iceberg` (roadmap), live tests `tests/scenarios/test_trino_query_live.py`.
-- **Deviation:** Interpreter is `%trino`, not `%jdbc(trino)` (Zeppelin 0.12.1 semantics; also no auth, user convention `atlas`). See [Atlas feedback for A7/A9](Atlas-Feedback-A7A9.md) for the full delivery feedback.
+- **Deviation:** Interpreter is `%trino`, not `%jdbc(trino)` (Zeppelin 0.12.1 semantics; also no auth, user convention `atlas`). See [Atlas feedback for A7/A9](Atlas-Feedback-A7A9) for the full delivery feedback.
 
 ---
 
@@ -190,7 +190,7 @@ Critical path: **A1 → A2** (lakehouse core), then A3/A4 (notebook UX) and A6/A
 - Checkpoints: use existing `s3a://checkpoints/` bucket (MinIO).
 - Member of `data-eng` track; `--redpanda-source` flag (default `disabled`).
 - Consumers: `scenarios/streaming_ingest-events-spark-iceberg/`, `producer.py` (auto-creates topics), live tests `tests/scenarios/test_streaming_live.py`.
-- **Note:** Demo-topic default is only `atlas_stream_events`; projects override `REDPANDA_DEMO_TOPICS` or rely on `auto_create_topics_enabled`. See [Atlas feedback for A7/A9](Atlas-Feedback-A7A9.md) for the full delivery feedback.
+- **Note:** Demo-topic default is only `atlas_stream_events`; projects override `REDPANDA_DEMO_TOPICS` or rely on `auto_create_topics_enabled`. See [Atlas feedback for A7/A9](Atlas-Feedback-A7A9) for the full delivery feedback.
 
 ---
 

@@ -78,8 +78,8 @@ resolver-verified immutable Parquet files from one generation
 
 ## 8. See Also
 
-- [Spark apps overview](Spark-Apps.md)
-- [Batch-ingest scenario](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
-- [Medallion scenario](Medallion-Nyc-Taxi-Spark-Iceberg.md)
-- [Lakehouse architecture](Lakehouse.md)
-- [Datasets](Datasets.md)
+- [Spark apps overview](Spark-Apps)
+- [Batch-ingest scenario](Batch-Ingest-Nyc-Taxi-Spark-Iceberg)
+- [Medallion scenario](Medallion-Nyc-Taxi-Spark-Iceberg)
+- [Lakehouse architecture](Lakehouse)
+- [Datasets](Datasets)

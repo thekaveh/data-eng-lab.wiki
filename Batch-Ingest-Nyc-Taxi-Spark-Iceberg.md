@@ -78,10 +78,10 @@ Notebook execution and Scala/PySpark parity are live-gated on Atlas A1-A4. The `
 
 ## 9. See Also
 
-- [Related: table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md) — Table maintenance patterns
-- [Related: data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md) — Quality checks on ingested data
-- [Related: medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md) — Medallion transforms downstream
-- [Related: time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md) — Iceberg time travel on ingested tables
-- [Production Spark app: nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md) — Phase-3a JAR productionizes this scenario for Airflow
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg) — Table maintenance patterns
+- [Related: data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg) — Quality checks on ingested data
+- [Related: medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg) — Medallion transforms downstream
+- [Related: time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg) — Iceberg time travel on ingested tables
+- [Production Spark app: nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl) — Phase-3a JAR productionizes this scenario for Airflow
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

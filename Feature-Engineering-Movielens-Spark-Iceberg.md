@@ -60,7 +60,7 @@ The paired Zeppelin and Jupyter notebooks demonstrate equivalent aggregations, b
 
 ## 10. See also
 
-- [Production application](Spark-App-Movielens-Feature-Pipeline.md)
-- [Notebook walkthrough](Notebook-Feature-Engineering-Movielens-Spark-Iceberg.md)
-- [Execution-mode matrix](Scenario-Execution-Modes.md)
-- [Datasets](Datasets.md)
+- [Production application](Spark-App-Movielens-Feature-Pipeline)
+- [Notebook walkthrough](Notebook-Feature-Engineering-Movielens-Spark-Iceberg)
+- [Execution-mode matrix](Scenario-Execution-Modes)
+- [Datasets](Datasets)

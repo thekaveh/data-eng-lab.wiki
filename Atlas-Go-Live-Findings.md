@@ -65,14 +65,14 @@ driver-status polling failure or exception was present.
 - Synthetic Iceberg REST availability and latency are delivered by #90 through a
   consumer-owned bounded probe, Prometheus rules, and a Grafana dashboard;
   authoritative native request totals remain unavailable and were not required
-  by #90. See [Iceberg REST Observability](Iceberg-Rest-Observability.md).
+  by #90. See [Iceberg REST Observability](Iceberg-Rest-Observability).
 - Consider adding a data quality monitoring dashboard for Bronze/Silver/Gold tables.
 
 ## 4. Related
 
-- [Atlas Expectations](Atlas-Expectations.md) — Full delivery log
-- [Go-Live Results](Atlas-Go-Live-Results.md) — Detailed validation results
-- [Atlas Feedback A7/A9](Atlas-Feedback-A7A9.md) — Streaming and federated query feedback
+- [Atlas Expectations](Atlas-Expectations) — Full delivery log
+- [Go-Live Results](Atlas-Go-Live-Results) — Detailed validation results
+- [Atlas Feedback A7/A9](Atlas-Feedback-A7A9) — Streaming and federated query feedback
 
 ## 5. Workaround unwind (2026-07-21, atlas pin 2d006cae)
 

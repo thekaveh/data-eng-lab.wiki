@@ -60,8 +60,8 @@ Notebook execution and Scala/PySpark parity are live-gated on Atlas A1-A4. The `
 
 ## 9. See Also
 
-- [Related: json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md) — JSON field extraction (upstream)
-- [Related: sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md) — Consumes flattened events
-- [Related: streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md) — Streaming version of JSON ingest
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg) — JSON field extraction (upstream)
+- [Related: sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg) — Consumes flattened events
+- [Related: streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg) — Streaming version of JSON ingest
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

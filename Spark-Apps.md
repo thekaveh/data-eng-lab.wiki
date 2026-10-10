@@ -8,12 +8,12 @@ The NYC Taxi applications form a sequence from Bronze to Silver and Gold. The in
 
 | Application | Description | Source | Target | DAG |
 |---|---|---|---|---|
-| [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md) | Raw Parquet → Bronze Iceberg with quality filtering | resolver-verified immutable NYC Taxi generation | `lakehouse.bronze.nyc_taxi_trips` | `nyc_taxi_etl` |
-| [nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion.md) | Bronze → Silver dedup → Gold daily aggregation | `lakehouse.bronze.nyc_taxi_trips` | `lakehouse.silver.*`, `lakehouse.gold.*` | `nyc_taxi_medallion` |
-| [nyc-taxi-data-quality](Spark-App-Nyc-Taxi-Data-Quality.md) | Stable Bronze snapshot → null-safe Silver split and governed facts | `lakehouse.bronze.nyc_taxi_trips` | `lakehouse.silver.nyc_taxi_{clean,quarantine}`, `lakehouse.gold.nyc_taxi_quality_facts` | `nyc_taxi_data_quality` |
-| [tpch-star-schema](Spark-App-Tpch-Star-Schema.md) | Verified TPC-H → customer dimension and order fact | immutable TPC-H generation | `lakehouse.gold.dim_customer`, `lakehouse.gold.fct_orders` | `tpch_star_schema` |
-| [movielens-feature-pipeline](Spark-App-Movielens-Feature-Pipeline.md) | Verified MovieLens ratings → user and movie aggregates | immutable MovieLens generation | `lakehouse.gold.ml_user_features`, `lakehouse.gold.ml_movie_features` | `movielens_feature_pipeline` |
-| [gh-archive-pipeline](Spark-App-Gh-Archive-Pipeline.md) | Verified GH Archive JSON → typed events → actor sessions | immutable GH Archive generation | `lakehouse.silver.gh_events`, `lakehouse.silver.gh_sessions` | `gh_archive_flatten_sessionization` |
+| [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl) | Raw Parquet → Bronze Iceberg with quality filtering | resolver-verified immutable NYC Taxi generation | `lakehouse.bronze.nyc_taxi_trips` | `nyc_taxi_etl` |
+| [nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion) | Bronze → Silver dedup → Gold daily aggregation | `lakehouse.bronze.nyc_taxi_trips` | `lakehouse.silver.*`, `lakehouse.gold.*` | `nyc_taxi_medallion` |
+| [nyc-taxi-data-quality](Spark-App-Nyc-Taxi-Data-Quality) | Stable Bronze snapshot → null-safe Silver split and governed facts | `lakehouse.bronze.nyc_taxi_trips` | `lakehouse.silver.nyc_taxi_{clean,quarantine}`, `lakehouse.gold.nyc_taxi_quality_facts` | `nyc_taxi_data_quality` |
+| [tpch-star-schema](Spark-App-Tpch-Star-Schema) | Verified TPC-H → customer dimension and order fact | immutable TPC-H generation | `lakehouse.gold.dim_customer`, `lakehouse.gold.fct_orders` | `tpch_star_schema` |
+| [movielens-feature-pipeline](Spark-App-Movielens-Feature-Pipeline) | Verified MovieLens ratings → user and movie aggregates | immutable MovieLens generation | `lakehouse.gold.ml_user_features`, `lakehouse.gold.ml_movie_features` | `movielens_feature_pipeline` |
+| [gh-archive-pipeline](Spark-App-Gh-Archive-Pipeline) | Verified GH Archive JSON → typed events → actor sessions | immutable GH Archive generation | `lakehouse.silver.gh_events`, `lakehouse.silver.gh_sessions` | `gh_archive_flatten_sessionization` |
 
 ## 2. CI/CD Pipeline
 

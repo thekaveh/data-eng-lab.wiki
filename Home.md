@@ -33,11 +33,25 @@
   <img alt="Zeppelin" src="https://img.shields.io/badge/Zeppelin-notebooks-FBBF24?logo=apache&logoColor=white">
 </p>
 
-`data-eng-lab` consumes Atlas as its pinned `infra/` git submodule through `atlas.consumer.yml`, so `make up` launches the default development profile as the **Data Engineering** workspace. The lab integrates storage, compute, orchestration, delivery, and observability instead of leaving users to wire independent services together: Iceberg tables live on MinIO, Spark runs batch and streaming workloads, Airflow coordinates production DAGs, Jenkins publishes six CI-built Maven applications, Trino serves analytical SQL, and Prometheus and Grafana monitor the Iceberg REST boundary. Nineteen paired Zeppelin and Jupyter scenarios provide 17 Scala/PySpark implementations plus two Trino client pairs, while Redpanda supplies three broker-backed streams. The same locked datasets and catalog contracts support notebook exploration and deployable application paths.
+`data-eng-lab` is a hands-on lab for building and querying Iceberg lakehouse pipelines.
+Use paired Zeppelin and Jupyter notebooks to explore data, then run deployable Spark applications.
+
+The lab has 19 scenario pairs: 17 Scala/PySpark implementations and two Trino client pairs.
+Six Maven Spark applications provide the deployable application paths.
 
 ## 1. Quick start
 
+Start with [Getting started](Getting-Started) for prerequisites, checkout steps and the complete walkthrough.
+You need Git, Python 3.11+, uv, Make, Bash and a running Docker Compose environment.
+
+Atlas supplies the runtime through the pinned `infra/` submodule and `atlas.consumer.yml`.
+The default development profile opens the **Data Engineering** workspace.
+
+From a fresh checkout:
+
 ```bash
+git clone https://github.com/thekaveh/data-eng-lab.git
+cd data-eng-lab
 git submodule update --init --recursive infra
 uv sync --all-groups
 make up
@@ -45,7 +59,10 @@ make datasets
 make verify
 ```
 
-The launcher validates `atlas.consumer.yml`, materializes the Atlas environment, starts the data-engineering track, registers the Iceberg namespaces, and runs the repository preflight. See [Getting started](Getting-Started.md) for prerequisites, endpoints, and the complete walkthrough.
+`make up` starts the platform and checks its connections.
+`make datasets` separately verifies or publishes locked datasets as verified immutable generations.
+Startup does not download them.
+After `make verify` succeeds, follow Getting Started to open and run your first notebook.
 
 ## 2. Architecture
 
@@ -64,40 +81,40 @@ Every curated table is an Apache Iceberg table accessed through the Atlas Iceber
 
 | Destination | What it contains |
 |---|---|
-| [Scenario catalog](Scenarios.md) | All 19 end-to-end scenarios, dependencies, execution modes, and source datasets |
-| [Execution-mode matrix](Scenario-Execution-Modes.md) | Eight production DAGs covering nine scenarios, seven notebook-only scenarios, and three unscheduled streams |
-| [Notebook walkthroughs](Notebooks.md) | Side-by-side docs for 17 Scala/PySpark pairs and two Trino SQL/client pairs |
-| [Spark apps](Spark-Apps.md) | Six CI-built Maven applications published by Jenkins and submitted through Airflow |
-| [Datasets](Datasets.md) | NYC Taxi, TPC-H, Online Retail, GH Archive, and MovieLens data plus synthetic events |
-| [Lakehouse design](Lakehouse.md) | Landing, bronze, silver, gold, namespaces, buckets, and catalog behavior |
-| [Atlas enablement](Atlas-Enablement.md) | Accepted consumer configuration and the A1–A9 infrastructure record |
-| [Go-live runbook](Atlas-Go-Live-Runbook.md) | Reproducible platform, notebook, DAG, and Spark-application acceptance |
-| [Checkpoint retention](Checkpoint-Retention.md) | Manual-only exact-leaf planning/deletion, writer leases, immutable recovery evidence, and the disabled automatic-scheduling boundary from issue #86 |
-| [Security automation](Security-Automation.md) | Dependency updates, exact-manifest vulnerability audits, CodeQL scope, verified repository protections, private reporting, and remediation workflow |
+| [Scenario catalog](Scenarios) | All 19 end-to-end scenarios, dependencies, execution modes, and source datasets |
+| [Execution-mode matrix](Scenario-Execution-Modes) | Eight production DAGs covering nine scenarios, seven notebook-only scenarios, and three unscheduled streams |
+| [Notebook walkthroughs](Notebooks) | Side-by-side docs for 17 Scala/PySpark pairs and two Trino SQL/client pairs |
+| [Spark apps](Spark-Apps) | Six CI-built Maven applications published by Jenkins and submitted through Airflow |
+| [Datasets](Datasets) | NYC Taxi, TPC-H, Online Retail, GH Archive, and MovieLens data plus synthetic events |
+| [Lakehouse design](Lakehouse) | Landing, bronze, silver, gold, namespaces, buckets, and catalog behavior |
+| [Atlas enablement](Atlas-Enablement) | Accepted consumer configuration and the A1–A9 infrastructure record |
+| [Go-live runbook](Atlas-Go-Live-Runbook) | Reproducible platform, notebook, DAG, and Spark-application acceptance |
+| [Checkpoint retention](Checkpoint-Retention) | Manual-only exact-leaf planning/deletion, writer leases, immutable recovery evidence, and the disabled automatic-scheduling boundary from issue #86 |
+| [Security automation](Security-Automation) | Dependency updates, exact-manifest vulnerability audits, CodeQL scope, verified repository protections, private reporting, and remediation workflow |
 
 ## 4. Scenario catalog
 
 | Scenario | Engine | Layer | Dataset/source |
 |---|---|---|---|
-| [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md) | Spark | Bronze | NYC Taxi |
-| [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md) | Spark | Bronze → Silver → Gold | NYC Taxi |
-| [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md) | Spark | Silver | NYC Taxi |
-| [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md) | Spark | Silver | GH Archive |
-| [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md) | Spark | Silver | NYC Taxi |
-| [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md) | Spark | Silver | NYC Taxi |
-| [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md) | Spark stream | Bronze | Redpanda events |
-| [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md) | Spark stream | Bronze | GH Archive files |
-| [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md) | Spark stream | Silver | Redpanda events |
-| [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md) | Spark stream | Silver | Redpanda CDC |
-| [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md) | Trino | Gold | NYC Taxi |
-| [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md) | Trino | Gold | TPC-H |
-| [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md) | Spark | Gold | TPC-H |
-| [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md) | Spark | Gold | TPC-H |
-| [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md) | Spark | Gold | MovieLens |
-| [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md) | Spark | Silver | Online Retail |
-| [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md) | Spark | Silver | GH Archive |
-| [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md) | Spark | Silver | GH Archive |
-| [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md) | Spark | Silver | Online Retail |
+| [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg) | Spark | Bronze | NYC Taxi |
+| [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg) | Spark | Bronze → Silver → Gold | NYC Taxi |
+| [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg) | Spark | Silver | NYC Taxi |
+| [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg) | Spark | Silver | GH Archive |
+| [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg) | Spark | Silver | NYC Taxi |
+| [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg) | Spark | Silver | NYC Taxi |
+| [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg) | Spark stream | Bronze | Redpanda events |
+| [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg) | Spark stream | Bronze | GH Archive files |
+| [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg) | Spark stream | Silver | Redpanda events |
+| [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg) | Spark stream | Silver | Redpanda CDC |
+| [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg) | Trino | Gold | NYC Taxi |
+| [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg) | Trino | Gold | TPC-H |
+| [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg) | Spark | Gold | TPC-H |
+| [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg) | Spark | Gold | TPC-H |
+| [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg) | Spark | Gold | MovieLens |
+| [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg) | Spark | Silver | Online Retail |
+| [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg) | Spark | Silver | GH Archive |
+| [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg) | Spark | Silver | GH Archive |
+| [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg) | Spark | Silver | Online Retail |
 
 ## 5. By the numbers
 
@@ -111,4 +128,4 @@ Every curated table is an Apache Iceberg table accessed through the Atlas Iceber
 | Curated downloaded datasets | 5 |
 | Iceberg medallion layers | 3 |
 
-> New here? Run the [Getting started](Getting-Started.md) walkthrough, then choose a scenario from the [catalog](Scenarios.md).
+> New here? Run the [Getting started](Getting-Started) walkthrough, then choose a scenario from the [catalog](Scenarios).

@@ -42,7 +42,7 @@ standalone REST reached `FINISHED` with `success=true`, closing the acceptance
 gate for that pin. Gitflow promotion had already completed through PRs #66,
 #67, and #68. The earlier `af7713ee` failed-gate evidence is retained below, and
 #791's in-network Execution API DNS configuration remains validated. For any
-future pin, rerun the gates in [Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook.md)
+future pin, rerun the gates in [Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook)
 before promotion. See
 [Delivered deviations](#3-delivered-deviations-from-our-a7a9-asks) for the
 `%trino` interpreter name and topic-seeding notes.
@@ -178,7 +178,7 @@ When all A1–A9 are delivered, we flip `--trino-source`/`--redpanda-source` on 
 
 ---
 
-**A7/A9 delivery feedback:** See [Atlas feedback for A7/A9](Atlas-Feedback-A7A9.md) for a detailed report on the delivered Trino + Redpanda services (atlas `72e30d1`), including what matched the contract, the intentional deviations we've adapted to, and optional documentation polish suggestions.
+**A7/A9 delivery feedback:** See [Atlas feedback for A7/A9](Atlas-Feedback-A7A9) for a detailed report on the delivered Trino + Redpanda services (atlas `72e30d1`), including what matched the contract, the intentional deviations we've adapted to, and optional documentation polish suggestions.
 
 Of the four Atlas-side issues surfaced during go-live (atlas#308–#311): #309, #310, and #311
 are fixed upstream and the corresponding lab workarounds were removed. The remaining standalone

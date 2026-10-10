@@ -92,7 +92,7 @@ Notebook execution and Scala/PySpark parity are live-gated on Atlas A1-A4. The `
 
 ## 9. See Also
 
-- [Downstream: bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md) — Queries gold marts via Trino
-- [Downstream: join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md) — Uses gold tables for join optimization demos
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Downstream: bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg) — Queries gold marts via Trino
+- [Downstream: join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg) — Uses gold tables for join optimization demos
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

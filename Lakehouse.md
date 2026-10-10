@@ -17,7 +17,7 @@ All data persists in MinIO, an S3-compatible object storage service. MinIO provi
 | `landing/` | Raw dataset files from external sources (NYC Taxi Parquet, MovieLens CSV, GH Archive JSON, TPCH Parquet). Ingested via `make datasets` or external producers. |
 | `lakehouse/` | Iceberg table data and metadata. Contains `bronze/`, `silver/`, and `gold/` directories. Each table has a Parquet data directory and Iceberg `_metadata` + snapshot files. |
 | `jars/` | Compiled Spark application JARs (e.g. `nyc-taxi-etl/0.1.0/app.jar`). Published by Jenkins CI. Consumed by Airflow DAGs via `spark-submit`. |
-| `checkpoints/` | Structured streaming checkpoint state. The [checkpoint retention runbook](Checkpoint-Retention.md) defines exact ownership, leases, manual-only reviewed exact-leaf deletion, and the disabled automatic-scheduling boundary from issue #86. |
+| `checkpoints/` | Structured streaming checkpoint state. The [checkpoint retention runbook](Checkpoint-Retention) defines exact ownership, leases, manual-only reviewed exact-leaf deletion, and the disabled automatic-scheduling boundary from issue #86. |
 
 Spark clients address storage as `s3a://lakehouse/` (S3A scheme); the REST catalog backend uses `s3://lakehouse/` (native S3).
 
@@ -102,40 +102,40 @@ This script loads a landing dataset (NYC Taxi) into `lakehouse.bronze.*` via Spa
 
 ## 7. See Also
 
-- [Getting Started](Getting-Started.md)
-- [Atlas Expectations](Atlas-Expectations.md)
-- [Datasets](Datasets.md)
-- [Atlas Go-Live Findings](Atlas-Go-Live-Findings.md)
-- [Checkpoint Retention](Checkpoint-Retention.md) — issue #86 manual-only enforcement is live-accepted; automatic and scheduled destructive apply remain disabled
+- [Getting Started](Getting-Started)
+- [Atlas Expectations](Atlas-Expectations)
+- [Datasets](Datasets)
+- [Atlas Go-Live Findings](Atlas-Go-Live-Findings)
+- [Checkpoint Retention](Checkpoint-Retention) — issue #86 manual-only enforcement is live-accepted; automatic and scheduled destructive apply remain disabled
 
 ## 8. Scenarios Using Lakehouse
 
 ### Bronze-layer scenarios
-- [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
-- [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md)
-- [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md)
+- [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg)
+- [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg)
+- [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg)
 
 ### Silver-layer scenarios
-- [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
-- [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md)
-- [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md)
-- [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md)
-- [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md)
-- [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md)
-- [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md)
-- [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md)
-- [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md)
-- [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md)
+- [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg)
+- [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg)
+- [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg)
+- [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg)
+- [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg)
+- [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg)
+- [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg)
+- [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg)
+- [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg)
+- [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg)
 
 ### Gold-layer scenarios
-- [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md)
-- [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md)
-- [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md)
-- [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md)
-- [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md)
-- [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md)
+- [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg)
+- [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg)
+- [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg)
+- [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg)
+- [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg)
+- [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg)
 
 ### Spark Apps
 
-- [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl.md)
-- [nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion.md)
+- [nyc-taxi-etl](Spark-App-Nyc-Taxi-Etl)
+- [nyc-taxi-medallion](Spark-App-Nyc-Taxi-Medallion)

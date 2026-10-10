@@ -63,7 +63,7 @@ Airflow schedules the production path daily. A manual run must share a logical d
 
 ## 8. See Also
 
-- [Spark application](Spark-App-Nyc-Taxi-Data-Quality.md)
-- [Execution-mode matrix](Scenario-Execution-Modes.md)
-- [Lakehouse Architecture](Lakehouse.md)
-- [NYC Taxi dataset](Datasets.md)
+- [Spark application](Spark-App-Nyc-Taxi-Data-Quality)
+- [Execution-mode matrix](Scenario-Execution-Modes)
+- [Lakehouse Architecture](Lakehouse)
+- [NYC Taxi dataset](Datasets)

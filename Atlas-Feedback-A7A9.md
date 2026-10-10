@@ -41,6 +41,6 @@ Redpanda v26 provides Kafka-compatible streaming. Three scenarios validate this:
 
 ## 3. See Also
 
-- [Atlas Expectations](Atlas-Expectations.md) — Full delivery log
-- [Lakehouse Architecture](Lakehouse.md) — Platform architecture
-- [Go-Live Results](Atlas-Go-Live-Results.md) — Go-live validation results
+- [Atlas Expectations](Atlas-Expectations) — Full delivery log
+- [Lakehouse Architecture](Lakehouse) — Platform architecture
+- [Go-Live Results](Atlas-Go-Live-Results) — Go-live validation results

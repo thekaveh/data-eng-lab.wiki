@@ -72,8 +72,8 @@ publication must exist.
 
 ## 9. See Also
 
-- [Related: schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md) — Another GitHub Archive processing scenario
-- [Related: sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md) — Consumes flattened events from this scenario
-- [Related: streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md) — Streaming version of JSON ingest
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg) — Another GitHub Archive processing scenario
+- [Related: sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg) — Consumes flattened events from this scenario
+- [Related: streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg) — Streaming version of JSON ingest
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

@@ -70,7 +70,7 @@ The `online_retail_cdc` topic is auto-created on first produce. Notebook executi
 
 ## 9. See Also
 
-- [Related: incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md) — Batch form of the same CDC upsert pattern
-- [Related: scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md) — Another online_retail dimension scenario
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg) — Batch form of the same CDC upsert pattern
+- [Related: scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg) — Another online_retail dimension scenario
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

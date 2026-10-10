@@ -132,7 +132,7 @@ or verifies the existing active pointer, immutable manifest, object bytes, and
 physical schemas. The second command is read-only and fails when active state is
 missing, corrupt, or at another scale. The rule is that runtime mismatch never updates the registry;
 intentional lock changes use the issue #80 audit and review workflow in
-[Datasets](Datasets.md).
+[Datasets](Datasets).
 
 Set `DATASET_SCALE=tiny|small|medium` for a run-scoped default. Explicit Airflow
 run configuration `{"dataset_scale":"tiny"}` or a notebook scale override takes
@@ -629,7 +629,7 @@ If all above pass, the Atlas enablement is **validated for production use** and 
 - Confirm the target Atlas configuration is active on both the scheduler and DAG
   processor: `AIRFLOW__CORE__EXECUTION_API_SERVER_URL=http://airflow-webserver:8080/execution/`.
   If it is absent, confirm the checked-out submodule pin and rerun `make up` so
-  Atlas rebuilds changed images automatically. See [Atlas Go-Live Findings](Atlas-Go-Live-Findings.md)
+  Atlas rebuilds changed images automatically. See [Atlas Go-Live Findings](Atlas-Go-Live-Findings)
   for #791's validated DNS configuration, #850's corrected mapping, the resolved
   #792 status-poll path, and the historical failed-gate evidence.
 
@@ -639,7 +639,7 @@ If all above pass, the Atlas enablement is **validated for production use** and 
 
 After a successful go-live run:
 
-1. **Scenario execution:** Use the [execution-mode matrix](Scenario-Execution-Modes.md)
+1. **Scenario execution:** Use the [execution-mode matrix](Scenario-Execution-Modes)
    delivered by issue #82
    as the authority for all 19 validated paired scenarios. `nyc_taxi_etl`,
    `nyc_taxi_medallion`, `nyc_taxi_data_quality`, `tpch_star_schema`,
@@ -654,6 +654,6 @@ After a successful go-live run:
 
 *Cross-referenced from:* `atlas-expectations.md` — the A1–A9 enablement contract and delivered shapes.
 
-*See also:* [Go-Live Results](Atlas-Go-Live-Results.md) — the 2026-07-04 platform validation and the scoped 2026-07-31 Atlas acceptance result.
+*See also:* [Go-Live Results](Atlas-Go-Live-Results) — the 2026-07-04 platform validation and the scoped 2026-07-31 Atlas acceptance result.
 
 *Maintained by `data-eng-lab`.* Latest update: 2026-08-10 current-pin Atlas acceptance baseline recorded; MovieLens and GH Archive production acceptance added 2026-08-12.

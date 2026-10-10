@@ -41,6 +41,6 @@ The paired scenario notebooks directly replace the same Silver tables without pr
 
 ## 8. See Also
 
-- [NYC Taxi data-quality scenario](Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
-- [Execution-mode matrix](Scenario-Execution-Modes.md)
-- [Go-live runbook](Atlas-Go-Live-Runbook.md)
+- [NYC Taxi data-quality scenario](Data-Quality-Nyc-Taxi-Spark-Iceberg)
+- [Execution-mode matrix](Scenario-Execution-Modes)
+- [Go-live runbook](Atlas-Go-Live-Runbook)

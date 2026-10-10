@@ -156,6 +156,6 @@ the periodic probe and do not patch the Atlas submodule as part of this delivery
 
 Related operator material:
 
-- [Atlas Go-Live Findings](Atlas-Go-Live-Findings.md)
-- [Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook.md)
-- [Atlas Expectations](Atlas-Expectations.md)
+- [Atlas Go-Live Findings](Atlas-Go-Live-Findings)
+- [Atlas Pin-Bump Runbook](Atlas-Pin-Bump-Runbook)
+- [Atlas Expectations](Atlas-Expectations)

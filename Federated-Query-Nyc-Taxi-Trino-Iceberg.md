@@ -57,6 +57,6 @@ Atlas provides the Trino coordinator and the `%trino` interpreter. Production ac
 
 ## 9. See Also
 
-- [Upstream: batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md) — Populates the bronze table
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Upstream: batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg) — Populates the bronze table
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)

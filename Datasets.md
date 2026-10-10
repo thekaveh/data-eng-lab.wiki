@@ -135,37 +135,37 @@ The trust boundary begins after that complete resolver gate. The run relies on t
 ## 9. Related Scenarios by Dataset
 
 ### NYC Taxi (`nyc_taxi`)
-- [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg.md)
-- [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg.md)
-- [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg.md)
-- [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg.md)
-- [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg.md)
-- [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg.md)
+- [batch_ingest-nyc_taxi-spark-iceberg](Batch-Ingest-Nyc-Taxi-Spark-Iceberg)
+- [medallion-nyc_taxi-spark-iceberg](Medallion-Nyc-Taxi-Spark-Iceberg)
+- [data_quality-nyc_taxi-spark-iceberg](Data-Quality-Nyc-Taxi-Spark-Iceberg)
+- [time_travel-nyc_taxi-spark-iceberg](Time-Travel-Nyc-Taxi-Spark-Iceberg)
+- [table_maintenance-nyc_taxi-spark-iceberg](Table-Maintenance-Nyc-Taxi-Spark-Iceberg)
+- [federated_query-nyc_taxi-trino-iceberg](Federated-Query-Nyc-Taxi-Trino-Iceberg)
 
 ### TPC-H (`tpch`)
-- [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg.md)
-- [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg.md)
-- [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg.md)
+- [star_schema-tpch-spark-iceberg](Star-Schema-Tpch-Spark-Iceberg)
+- [join_optimization-tpch-spark-iceberg](Join-Optimization-Tpch-Spark-Iceberg)
+- [bi_query-tpch-trino-iceberg](Bi-Query-Tpch-Trino-Iceberg)
 
 ### MovieLens (`movielens`)
-- [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg.md)
+- [feature_engineering-movielens-spark-iceberg](Feature-Engineering-Movielens-Spark-Iceberg)
 
 ### Online Retail (`online_retail`)
-- [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg.md)
-- [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md)
-- [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md)
+- [incremental_upsert-online_retail-spark-iceberg](Incremental-Upsert-Online-Retail-Spark-Iceberg)
+- [scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg)
+- [cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg)
 
 ### GitHub Archive (`gh_archive`)
-- [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg.md)
-- [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg.md)
-- [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg.md)
-- [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg.md)
+- [streaming_ingest-gh_archive-spark-iceberg](Streaming-Ingest-Gh-Archive-Spark-Iceberg)
+- [schema_evolution-gh_archive-spark-iceberg](Schema-Evolution-Gh-Archive-Spark-Iceberg)
+- [json_flatten-gh_archive-spark-iceberg](Json-Flatten-Gh-Archive-Spark-Iceberg)
+- [sessionization-gh_archive-spark-iceberg](Sessionization-Gh-Archive-Spark-Iceberg)
 
 ### Synthetic Events (producer-generated)
-- [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg.md)
-- [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg.md)
+- [streaming_ingest-events-spark-iceberg](Streaming-Ingest-Events-Spark-Iceberg)
+- [streaming_windows-events-spark-iceberg](Streaming-Windows-Events-Spark-Iceberg)
 
 ## 10. See Also
 
-- [Scenario Catalog](Scenarios.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Scenario Catalog](Scenarios)
+- [Lakehouse Architecture](Lakehouse)

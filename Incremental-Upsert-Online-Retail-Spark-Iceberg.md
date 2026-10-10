@@ -67,7 +67,7 @@ Notebook execution and Scala/PySpark parity are live-gated on Atlas A1-A4. The `
 
 ## 9. See Also
 
-- [Related: scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg.md) — Another online_retail dimension scenario
-- [Related: cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg.md) — Streaming form of CDC upserts
-- [Datasets](Datasets.md)
-- [Lakehouse Architecture](Lakehouse.md)
+- [Related: scd2-online_retail-spark-iceberg](Scd2-Online-Retail-Spark-Iceberg) — Another online_retail dimension scenario
+- [Related: cdc_streaming-online_retail-spark-iceberg](Cdc-Streaming-Online-Retail-Spark-Iceberg) — Streaming form of CDC upserts
+- [Datasets](Datasets)
+- [Lakehouse Architecture](Lakehouse)
